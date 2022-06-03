@@ -1,5 +1,5 @@
 # Welcome to the NFT-Playbook Wiki
-TODO: General Introdcution
+TODO: General Introduction to project
 
 
 
