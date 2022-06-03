@@ -1,4 +1,4 @@
-This page contains all necessary information on how to setup, lint, test, build and deploy the NFT-Playbook. It also shows, how to contribute to this project by explaining the dev-process.
+This page contains all necessary information on how to setup, lint, test, build and deploy the NFT-Playbook. It also shows, how to contribute to this project by explaining the commit-process.
 
 ## General project setup 
 All steps listed below just have to be done once in order to setup the mono repository of this project
@@ -29,7 +29,7 @@ In order to develop on your local machine, make sure to follow these steps
 - Run `yarn build` in the root of the Repository
 - The compiled project is now in the dist folder and can be executed by running the main.js file with `node main.js`
 
-## Commit requirements of the project,
+## Commit requirements of the project
 In order to contribute to the project, make sure, to do these steps before a commit (our CI-Pipeline will fail, if errors occur)
 - Run Linter: `yarn lint`
 - Run Tests: `yarn test`
