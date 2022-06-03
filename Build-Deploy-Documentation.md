@@ -18,13 +18,13 @@ In order to init the project on your local machine, make sure to follow these st
 - Navigate into the cloned Repository using a command line
 - Run `yarn install` in the root of the Repository
 
-## Development on your local machine
+## Development on local machine
 In order to develop on your local machine, make sure to follow these steps
 - Navigate into the cloned Repository using a command line
 - Run `yarn serve` in the root of the Repository. This hot-builts the project on every save event.
 - Bonus: Automatically restarting changed tests: yarn test --watch
 
-## Build on your local machine
+## Build the project
 - Navigate into the cloned Repository using a command line
 - Run `yarn build` in the root of the Repository
 - The compiled project is now in the dist folder and can be executed by running the main.js file with `node main.js`
