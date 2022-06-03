@@ -1,1 +1,3 @@
-Welcome to the amos2022ss07-nft-playbook wiki!
+# Welcome to the NFT-Playbook Wiki, a project from AMOS-SS222
+
+
