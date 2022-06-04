@@ -1,1 +1,65 @@
 # Introduction
+
+
+
+
+
+# CLI
+CLI hauptsächlich mit **inquirer** Bibliothek implementiert. Zur Färbung von Ausgaben wird **chalk** verwendet.
+
+Jedes Element, das in einem Auswahlmenü angezeigt wird ist eine Implementierung des **Command** Interfaces. Die Elemente eines Menüs werden in einem Array des Typs Command[] in der Reihenfolge gespeichert, in der sie angezeigt werden sollen. Siehe **Command.ts** für Beispiel.
+
+Menüs werden in einer loop angezeigt. Diese loop muss gebrochen werden, um das Menü zu verlassen. Dazu kann der **BackCommand** verwendet werden. Für Erklärung siehe **Back Command** weiter unten.
+
+Struktur: Im Ordner **Commands** sind alle Commands implementiert, die im Hauptmenü angezeigt werden. Untermenüs sollten in eigenen Ordnern zusammengefasst werden (z.B. **BlockchainSettings**).
+
+Ein Menü ist primär ein Array vom Typ `Command[]`. Dieses Array enthält Instanzen von Commands in der Reihenfolge, in der sie angezeigt werden sollen. Für **HelpCommand** und **BackCommand** gibt es einiges zu beachten. Näheres dazu steht unten.
+
+Das `Command[]` des Hauptmenüs ist nicht in **main.ts**, sondern in **Command.ts** definiert. Alle anderen Menüs sind immer im jeweiligen Command, der das Menü öffnet, definiert.
+
+
+## Command Interface
+- `name`
+Die Beschriftung, die im Menü angezeigt wird, das den Command enthält.
+- `help`
+Help Text, der automatisch von einem Help Command des Parentmenüs angezeigt wird.
+- `execute()`
+Hier passiert alles, was der Command machen soll. Hier kann rein funktionaler Code stehen, aber auch ein Untermenü implementiert sein.
+
+
+## Help Command
+Muss instanziert werden und dann muss ein Command[] in `commandIndex` gespeichert werden.
+Instanz muss dann ebenfalls in das Command[] des Parentmenüs eingetragen werden.
+
+Für Beispiel siehe **Command.ts**
+
+- `name` verhält sich wie bereits erklärt.
+- `help` wird ignoriert
+- `execute()` gibt die Help Texte aller Commands aus, die in `commandIndex` gespeichert sind.
+
+
+## Back Command
+Einziger Command, der Parameter im Konstruktor verlangt.
+
+Für Beispiel siehe **Command.ts**
+
+- `handler` ist ein Objekt, welches einen boolean namens `run` beinhalten muss. Dieser boolean wird als loop Bedingung in Menüs verwendet. Der Back Command kann das auf false setzen, um die loop im Menü zu brechen und so das Menü verlassen. Am Anfang eines Untermenüs ist darauf zu achten diesen boolean immer wieder auf true zu setzen, da ein Menü sonst nicht mehr betreten werden kann, wenn es vorher einmal verlassen wurde.
+- `name` (optional) setzt den Namen der im Menü angezeigt wird. Defaulted zu **Back**. Im Main Menü wird hier dann z.B. **Exit** gesetzt.
+- `help` (optional) setzt den Helptext.
+
+
+## CliStrings.ts
+Enthält alle Strings die für den Nutzer sichtbar sind. Also Buttonbeschriftungen, Helptexte, Prompts usw...
+Statische Texte sind einfache Strings. Texte, die zur Laufzeit mit Variablenwerten formatiert werden müssen, müssen als get Funktion umgesetzt werden.
+
+
+
+
+
+# Middleware
+
+
+
+
+
+# Backend
