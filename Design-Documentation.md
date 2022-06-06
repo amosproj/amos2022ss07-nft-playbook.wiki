@@ -56,8 +56,18 @@ Statische Texte sind einfache Strings. Texte, die zur Laufzeit mit Variablenwert
 
 
 
-# Middleware
 
+# Middleware
+The middleware is a layer that is situated in between the frontend and backend. On one hand side it's use is to abstract from the backend, so that the frontend does not have to cope with the backend's complexity and on other hand it enables the frontend to store the users inputs at a central location, the so called `SettingsData.ts`.
+
+When the frontend wants to call a backend functionality it can do so, by using the corresponding interfaces provided by the middleware. The middleware will then retrieve all necessary information from its central datastructure. This data is then used to execute the blockchainspecific operation on the backend. If threre is a result, it is passed backed to the frontend when necessary. 
+
+
+
+## SettingsData.ts
+The middleware uses a central datastructure which is composed of a dict of SettingsData-Objects that are mapped to a specific blockchain. Each SettingsData-Object stores a multitude of information for a blockchain like for example **user_private_key**, **blockchain_entry_point** , etc..
+
+The frontend is able to store those values by using **setter-functions** provided by this middleware. When the frontend needs to access those values (for example for validation purposes), it can do so by using corresponding **getter-functions**.
 
 
 
