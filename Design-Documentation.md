@@ -1,9 +1,3 @@
-# Introduction
-
-
-
-
-
 # CLI
 The CLI is implemented using the **inquirer** library. For coloring terminal outputs **chalk** is used.
 
@@ -72,11 +66,13 @@ This service can be addressed by the frontend using the following function: **up
 
 
 # Backend
+## Overview
 This is an overview for the backend components. Grey is implemented yet, white is tbd in upcoming sprints (latest Documentation-Version is Sprint 6).
 
 ![Components_Backend](https://user-images.githubusercontent.com/58326464/172443082-e094a584-c11a-42a1-ad9c-7bdf70ba030e.png)
 
-The backendpart is used to abstract from different Blockchains. The Backend provides one single interface (`Blockchain.ts`), which can be used to access multiple Blockchains the same way. Methods like
+## `Blockchain.ts` interface
+The backend is used to abstract from different Blockchains. The Backend provides one single interface (`Blockchain.ts`), which can be used to access multiple Blockchains the same way. Methods like
 
 * `deploy_contract(BlockchainConfig config)`
 * `estimate_gas_fee_mint(BlockchainConfig config)`
@@ -85,6 +81,10 @@ The backendpart is used to abstract from different Blockchains. The Backend prov
 * `read_user_data_from_smart_contract(BlockchainConfig config)`
 * `read_pic_data_from_smart_contract(BlockchainConfig config)`
 
-are offered in a generic way. Every method of the listed one aboves needs to runtime a config parameter from a dedicated Blockchain-Type (eg. `EthereumConfig` for minting an NFT to Ethereum using `mint_nft(EthereumConfig)`.
+are offered in a generic way. 
 
+## `BlockchainConfig.ts`
+Every method of the listed one aboves needs to runtime a config parameter from a dedicated Blockchain-Type (eg. `EthereumConfig` for minting an NFT to Ethereum using `mint_nft(EthereumConfig)`.
+
+## Process of extending the project with more Blockchains
 This architecture of the backend enables us to easily expand the project to new Blockchains, just by adding a new driver that is capable of handling that Blockchain (aka implement the 'Blockchain.ts' interface and providing a corresponding Config-class. Considering the agile nature of this project, the so gained expandability might become very useful later on.
