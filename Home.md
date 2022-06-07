@@ -11,11 +11,12 @@ So you can easily:
 Every function can be used independently. So if you just want to upload a file to IPFS, you can do that. But if you want to upload and afterwards use it to mint a NFT, the NFT-playbook tries to make this as easy as possible for you.
 
 
-
-
+# Here you can find the links to the specific documentation files
+Docs:
 * [User Documentation](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/User-Documentation)
 * [Design Documentation](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/Design-Documentation)
 * [Build/Deploy Documentation](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/Build-Deploy-documentation)
 
+# Check out our amazing logo
 
 ![ape](https://user-images.githubusercontent.com/92869397/166645877-e8570f35-82fd-41cb-a702-3b5d1a3068a0.JPG)
