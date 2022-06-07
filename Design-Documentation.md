@@ -5,53 +5,49 @@
 
 
 # CLI
-CLI hauptsächlich mit **inquirer** Bibliothek implementiert. Zur Färbung von Ausgaben wird **chalk** verwendet.
+The CLI is implemented using the **inquirer** library. For coloring terminal outputs **chalk** is used.
 
-Jedes Element, das in einem Auswahlmenü angezeigt wird ist eine Implementierung des **Command** Interfaces. Die Elemente eines Menüs werden in einem Array des Typs Command[] in der Reihenfolge gespeichert, in der sie angezeigt werden sollen. Siehe **Command.ts** für Beispiel.
+Every button in a menu is realized by implementing the **Command** interface. The elements of a menu are stored in an array of type `Command[]`. The order of elements in the Array equals the displayed order. 
+[HelpCommand](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/Design-Documentation#help-command) and [BackCommand](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/Design-Documentation#back-command) are a bit special. Please read the documentation for those commands if you want to use them.
 
-Menüs werden in einer loop angezeigt. Diese loop muss gebrochen werden, um das Menü zu verlassen. Dazu kann der **BackCommand** verwendet werden. Für Erklärung siehe **Back Command** weiter unten.
+Menus are displayed in a loop. This loop must be broken to exit the menu. The **BackCommand** can be used for this.
 
-Struktur: Im Ordner **Commands** sind alle Commands implementiert, die im Hauptmenü angezeigt werden. Untermenüs sollten in eigenen Ordnern zusammengefasst werden (z.B. **BlockchainSettings**).
+See **Command.ts** for the implementation of the main menu.
 
-Ein Menü ist primär ein Array vom Typ `Command[]`. Dieses Array enthält Instanzen von Commands in der Reihenfolge, in der sie angezeigt werden sollen. Für **HelpCommand** und **BackCommand** gibt es einiges zu beachten. Näheres dazu steht unten.
-
-Das `Command[]` des Hauptmenüs ist nicht in **main.ts**, sondern in **Command.ts** definiert. Alle anderen Menüs sind immer im jeweiligen Command, der das Menü öffnet, definiert.
+All commands displayed in the main menu are implemented within the **Commands** folder.
 
 
 ## Command Interface
 - `name`
-Die Beschriftung, die im Menü angezeigt wird, das den Command enthält.
+The label displayed on the button
 - `help`
-Help Text, der automatisch von einem Help Command des Parentmenüs angezeigt wird.
+The help text that is automatically displayed by a parent menu's help command.
 - `execute()`
-Hier passiert alles, was der Command machen soll. Hier kann rein funktionaler Code stehen, aber auch ein Untermenü implementiert sein.
+All of a command's functionality is implemented here. This can be either purely functional code or a submenu.
 
 
 ## Help Command
-Muss instanziert werden und dann muss ein Command[] in `commandIndex` gespeichert werden.
-Instanz muss dann ebenfalls in das Command[] des Parentmenüs eingetragen werden.
+Must be instantiated and then a `Command[]` must be stored in `commandIndex`.
+For an example please see **Command.ts**
 
-Für Beispiel siehe **Command.ts**
-
-- `name` verhält sich wie bereits erklärt.
-- `help` wird ignoriert
-- `execute()` gibt die Help Texte aller Commands aus, die in `commandIndex` gespeichert sind.
+- `name` Behaves as described in [Command Interface](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/Design-Documentation#command-interface)
+- `help` Currently ignored
+- `execute()` prints the help texts of all commands stored in `commandIndex`
 
 
 ## Back Command
-Einziger Command, der Parameter im Konstruktor verlangt.
+This is the only command that needs some parameters `(handler: {run: boolean}, name: string, help: string)`.
 
-Für Beispiel siehe **Command.ts**
+See **Command.ts** for an usage example.
 
-- `handler` ist ein Objekt, welches einen boolean namens `run` beinhalten muss. Dieser boolean wird als loop Bedingung in Menüs verwendet. Der Back Command kann das auf false setzen, um die loop im Menü zu brechen und so das Menü verlassen. Am Anfang eines Untermenüs ist darauf zu achten diesen boolean immer wieder auf true zu setzen, da ein Menü sonst nicht mehr betreten werden kann, wenn es vorher einmal verlassen wurde.
-- `name` (optional) setzt den Namen der im Menü angezeigt wird. Defaulted zu **Back**. Im Main Menü wird hier dann z.B. **Exit** gesetzt.
-- `help` (optional) setzt den Helptext.
+- `handler` An object that contains a boolean named `run`. This boolean is used as the loop condition in the parent menu. The back command sets the boolean to false in order to break the loop and thus exit the menu.
+- `name` (optional) Behaves as described in [Command Interface](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/Design-Documentation#command-interface). Defaults to **Back**. In the main menu, **Exit** is set as the name.
+- `help` (optional) Sets the help text.
 
 
 ## CliStrings.ts
-Enthält alle Strings die für den Nutzer sichtbar sind. Also Buttonbeschriftungen, Helptexte, Prompts usw...
-Statische Texte sind einfache Strings. Texte, die zur Laufzeit mit Variablenwerten formatiert werden müssen, müssen als get Funktion umgesetzt werden.
-
+Contains all strings that are visible to the user. For example button labels, help texts, prompts etc... 
+Static texts are just plain strings. Texts that have to be formatted at runtime have to be implemented as functions.
 
 
 
