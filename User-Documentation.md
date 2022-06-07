@@ -12,6 +12,7 @@ Every function can be used independently. So if you just want to upload a file t
 
 # Mint NFT without any prerequsites
 1. (optional) Select **IPFS/Pinata** from the main menu
+1. (optional) Provide your Pinata API Key and API Secret
 1. (optional) Provide the path to the file you want to upload
 1. Select **Blockchain Settings**
 1. Select all the blockchains on which you want to mint the NFT at the same time and with the same values
@@ -27,4 +28,4 @@ Every function can be used independently. So if you just want to upload a file t
 This file holds some additional settings that probably stay the same for every NFT you want to mint.
 Currently there are only 2 Ethereum specific settings.
 1. `GAS_LIMIT` a gas fee limit that you can set
-1. `server_uri` the URI to the Ethereum network. Can be set to for testing purposes. E.g. the address of some test network or localhost
+1. `server_uri` the URI to the Ethereum network. Can be set for testing purposes. E.g. to the address of some test network or localhost
