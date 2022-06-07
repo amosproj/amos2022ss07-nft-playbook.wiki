@@ -1,6 +1,30 @@
 # Introduction
+The NFT-playbook is a command line tool written in TypeScript. The goal of the tool is to make the process of minting new NFTs as easy as possible. Currently only Ethereum is supported but more is on the way. There are multiple independet steps required in order to mint a NFT. You need a smart contract on which to mint the NFT. You need a file that the NFT should point to. This file needs to be stored somewhere first.
 
-# User Guide
+NFT-playbook combines all these functionalities into one simple tool.
 
-## TODO1
-## TODO2
+So you can easily:
+1. Upload a file to IPFS via Pinata
+1. Deploy a new smart contract
+1. Mint new NFTs on a smartcontract
+
+Every function can be used independently. So if you just want to upload a file to IPFS, you can do that. But if you want to upload and afterwards use it to mint a NFT, the NFT-playbook tries to make this as easy as possible for you.
+
+# Mint NFT without any prerequsites
+1. (optional) Select **IPFS/Pinata** from the main menu
+1. (optional) Provide the path to the file you want to upload
+1. Select **Blockchain Settings**
+1. Select all the blockchains on which you want to mint the NFT at the same time and with the same values
+1. Select how to authenticate (currently only private key supported)
+1. Provide the address of an existing smart contract on which to mint or choose to deploy a new contract
+1. Select **NFT Minting**
+1. Provide a name for the NFT
+1. Provide a link that the NFT should point to or just confirm if you uploaded a file to IPFS before selecting **NFT Minting**
+1. Provide all the additional blockchain specific required values that the tool asks for
+1. Double-check the summary and confirm to mint
+
+# settings.json
+This file holds some additional settings that probably stay the same for every NFT you want to mint.
+Currently there are only 2 Ethereum specific settings.
+1. `GAS_LIMIT` a gas fee limit that you can set
+1. `server_uri` the URI to the Ethereum network. Can be set to for testing purposes. E.g. the address of some test network or localhost
