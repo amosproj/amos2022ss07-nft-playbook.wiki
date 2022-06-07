@@ -71,7 +71,7 @@ This is an overview for the backend components. Grey is implemented yet, white i
 
 ![Components_Backend](https://user-images.githubusercontent.com/58326464/172443082-e094a584-c11a-42a1-ad9c-7bdf70ba030e.png)
 
-## `Blockchain.ts` interface
+## Generic Blockchain interface
 The backend is used to abstract from different Blockchains. The Backend provides one single interface (`Blockchain.ts`), which can be used to access multiple Blockchains the same way. Methods like
 
 * `deploy_contract(BlockchainConfig config)`
@@ -83,8 +83,11 @@ The backend is used to abstract from different Blockchains. The Backend provides
 
 are offered in a generic way. 
 
-## `BlockchainConfig.ts`
+## Generic Blockchain Config
 Every method of the listed one aboves needs to runtime a config parameter from a dedicated Blockchain-Type (eg. `EthereumConfig` for minting an NFT to Ethereum using `mint_nft(EthereumConfig)`.
+
+## Dedicated Ethereum Implemmentation
+In order to provide functionality for contract and NFT handling on Ethereum a dedicated class `Ethereum.ts` implements `Blockchain.ts`. In this class, all blockchain specific details are encapsulated. Every Method runs asychronisly and holds powerfull errorhandling. With our middleware, we hide completly implementation details for the user (in that case the cli), which leads to an clean and scaling architecture.
 
 ## Process of extending the project with more Blockchains
 This architecture of the backend enables us to easily expand the project to new Blockchains, just by adding a new driver that is capable of handling that Blockchain (aka implement the 'Blockchain.ts' interface and providing a corresponding Config-class. Considering the agile nature of this project, the so gained expandability might become very useful later on.
