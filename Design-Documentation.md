@@ -1,3 +1,6 @@
+# Overview
+We have a 3 tier application separated in Frontend (CLI), Middleware and Backend. Here you can find all documentation for the differents tiers.
+
 # CLI
 The CLI is implemented using the **inquirer** library. For coloring terminal outputs **chalk** is used.
 
