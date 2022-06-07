@@ -89,10 +89,10 @@ are offered in a generic way.
 ## Generic Blockchain Config
 Every method of the listed one aboves needs to runtime a config parameter from a dedicated Blockchain-Type (eg. `EthereumConfig` for minting an NFT to Ethereum using `mint_nft(EthereumConfig)`.
 
-## Dedicated Ethereum implemmentation
+## Dedicated Ethereum implementation
 In order to provide functionality for contract and NFT handling on Ethereum a dedicated class `Ethereum.ts` implements `Blockchain.ts`. In this class, all blockchain specific details are encapsulated. Every Method runs asychronisly and holds powerfull errorhandling. With our middleware, we hide completly implementation details for the user (in that case the cli), which leads to an clean and scaling architecture.
 
-## Dedicated other Blockchain implemmentations
+## Dedicated other Blockchain implementations
 TBD in later sprints.
 
 ## Process of extending the project with more Blockchains
