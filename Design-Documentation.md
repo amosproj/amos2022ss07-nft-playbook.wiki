@@ -72,3 +72,6 @@ This service can be addressed by the frontend using the following function: **up
 
 
 # Backend
+This is an overview from the backend components. Grey is implemented yet, white is tbd.
+![Components_Backend](https://user-images.githubusercontent.com/58326464/172443082-e094a584-c11a-42a1-ad9c-7bdf70ba030e.png)
+
