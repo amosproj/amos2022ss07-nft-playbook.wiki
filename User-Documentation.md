@@ -29,3 +29,19 @@ This file holds some additional settings that probably stay the same for every N
 Currently there are only 2 Ethereum specific settings.
 1. `GAS_LIMIT` a gas fee limit that you can set
 1. `server_uri` the URI to the Ethereum network. Can be set for testing purposes. E.g. to the address of some test network or localhost
+1. `log_file` path to the file that shall be used for logging
+
+# .env
+This file can hold environment variables and must not be added to the git repository. Hence, you always have to create this file yourself.
+Currently the NFT-playbook reads two variables from this file:
+1. `PINATA_API_KEY`
+1. `PINATA_API_SEC`
+
+If these variables are not set in the `.env` file, the cli will ask for the values at runtime.
+
+# logfile
+The NFT-playbook writes a log to the file specified in [settings.json](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/User-Documentation#settingsjson).
+Events that are logged include:
+1. **IPFS/Pinata:** file uploads; IPFS Hash
+1. **NFT Minting:** successful mint; failed mint
+
