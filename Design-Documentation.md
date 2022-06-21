@@ -93,7 +93,7 @@ Every method of the listed one aboves needs to runtime a config parameter from a
 In order to provide functionality for contract and NFT handling on Ethereum a dedicated class `Ethereum.ts` implements `Blockchain.ts`. In this class, all blockchain specific details are encapsulated. Every Method runs asychronisly and holds powerfull errorhandling. With our middleware, we hide completly implementation details for the user (in that case the cli), which leads to an clean and scaling architecture.
 
 ## Dedicated Solana implementation
-In order to provide functionality for program and NFT handling on Solana a dedicated class `Solana.ts` implements `Blockchain.ts`. In this class, all blockchain specific details are encapsulated. Every Method runs asychronisly. With our middleware, we hide completly implementation details for the user (in that case the cli), which leads to an clean and scaling architecture.
+In order to provide functionality for program accounts and NFT handling on Solana a dedicated class `Solana.ts` implements `Blockchain.ts`. This class encapsulates all blockchain specific details. Every Method runs asychronisly.
 
 ## Dedicated other Blockchain implementations
 TBD in later sprints.
