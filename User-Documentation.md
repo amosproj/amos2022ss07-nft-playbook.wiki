@@ -25,11 +25,16 @@ Every function can be used independently. So if you just want to upload a file t
 1. Double-check the summary and confirm to mint
 
 # settings.json
-This file holds some additional settings that probably stay the same for every NFT you want to mint.
-Currently there are only 2 Ethereum specific settings.
-1. `GAS_LIMIT` a gas fee limit that you can set
-1. `server_uri` the URI to the Ethereum network. Can be set for testing purposes. E.g. to the address of some test network or localhost
-1. `log_file` path to the file that shall be used for logging
+This file holds some additional settings that are relavent for every blockchain you want to mint an NFT on.
+Currently there are only 2: Ethereum and Solana.
+
+Structure:
+1. `config` is an array that holds information for every blockchain.
+   1. `blockchain` blockchain name.
+   2. `settings` 
+      1. `GAS_LIMIT` a gas fee limit that you can set
+      2. `endPoint` the URI or chainID to the Ethereum network. Can be set for testing purposes. E.g. to the address of some test network or localhost
+2. `log_file` path to the file that shall be used for logging.
 
 # .env
 This file can hold environment variables and must not be added to the git repository. Hence, you always have to create this file yourself.
