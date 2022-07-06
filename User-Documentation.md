@@ -50,3 +50,24 @@ Events that are logged include:
 1. **IPFS/Pinata:** file uploads; IPFS Hash
 1. **NFT Minting:** successful mint; failed mint
 
+# Bulk Minting
+It is possible to bulk-mint NFTs by providing an JSON corresponding to the following format:
+```json
+{
+      "name": "NAME",
+      "path": "Path to Object",
+      "blockchains": [
+        {
+          "name": "Ethereum",
+          "receiver": "##############"
+        },
+        {
+          "name": "Solana",
+          "receiver": "##############"
+        }
+      ]
+    }
+```
+This file can then be loaded into the program using the bulk-mint submenu. The file will then be used to execute the simultaneous minting of the contained NFTs.
+This process of bulk-minting enables the user to run automtic minting of a very large amount of NFTs and therefore supports the use of this tools for automation purposes.
+
