@@ -11,29 +11,29 @@ Every function can be used independently. So if you just want to upload a file t
 **For the usage of the tool we recommend to create an Pinata account: https://www.pinata.cloud/ through this service you can upload your NFTs to IPFS automatically through our tool.**
 
 # Minting a single NFT 
-## 	1. (Optional, but recommended) Select IPFS/Pinata from the main men
+## 	1. Select IPFS/Pinata from the main menu (Optional, but recommended) 
 1. Provide your Pinata API key & API Secret manually or alternatively over a [.env](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/User-Documentation#env) file (see Section “.env” below)
 1. Provide the path to the file you want to upload
 1. Confirm the upload
 
 ## 2. Select Blockchain Settings
-1. 2.1	Select all the blockchains on which you want to mint the NFT at the same time and with the same values
-1. 2.2	Enter your Private Key to authenticate (For privacy reasons, the input is not displayed)
-1. 2.3	For Ethereum: Provide the address of an existing smart contract on which to mint or choose to deploy a new contract
+1. Select all the blockchains on which you want to mint the NFT at the same time and with the same values
+1. Enter your Private Key to authenticate (For privacy reasons, the input is not displayed)
+1. For Ethereum: Provide the address of an existing smart contract on which to mint or choose to deploy a new contract
 
 ## 3. Select NFT Minting
-1. 3.1	Provide a name for the NFT
-1. 3.2	Provide a link that the NFT should point to (If you uploaded your file with Pinata, this is already pre-filled)
-1. 3.3	Double-check the summary and confirm to mint
+1. Provide a name for the NFT
+1. Provide a link that the NFT should point to (If you uploaded your file with Pinata, this is already pre-filled)
+1. Double-check the summary and confirm to mint
 
 # Mint multiple NFTs (Bulk Minting)
 
 **For Bulk Minting a Pinata Account is mandatory!**
 
 1. Create a JSON- file with all information about the NFTs you want to mint in the root folder. The file must have the following structure:
- 
+```json
 {
-   "name": "NAMEDesired Name for your NFT",
+   "name": "Desired Name for your NFT",
        "path": "local Path to Object",
        "blockchains": [
          {
@@ -46,20 +46,22 @@ Every function can be used independently. So if you just want to upload a file t
         }
        ]
     }
-1. Open the CLI and enter your Pinata credentials (See step 1 of “Minting a single NFT”)
-1. Provide all your Blockchain credentials in the Blockchain menu (see step 2 of “Minting a single NFT”)
+```
+2. Open the CLI and enter your Pinata credentials (See [Step 1](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/User-Documentation/#1-select-ipfspinata-from-the-main-menu-optional-but-recommended) of “Minting a single NFT”)
+3. Provide all your Blockchain credentials in the Blockchain menu (see [Step 2](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/User-Documentation/#2-select-blockchain-settings) of “Minting a single NFT”)
 1. Go to Bulk Minting menu and provide the path to your created JSON file
 1. Check the summary of your minting process and press enter
 
 # settings.json
 This file holds some additional settings that are relevant for every blockchain you want to mint an NFT on. Currently there are only 2: Ethereum and Solana.
 Structure:
-1.	config is an array that holds information for every blockchain.
-i.	`blockchain `blockchain name.
-ii.	`settings`
-a.	GAS_LIMIT a gas fee limit that you can set
-b.	endPoint the URI or chainID to the Ethereum network. Can be set for testing purposes. E.g. to the address of some test network or localhost
-2.	log_file path to the file that shall be used for logging.
+Structure:
+1. `config` is an array that holds information for every blockchain.
+   1. `blockchain` blockchain name.
+   2. `settings` 
+      1. `GAS_LIMIT` a gas fee limit that you can set
+      2. `endPoint` the URI or chainID to the Ethereum network. Can be set for testing purposes. E.g. to the address of some test network or localhost
+2. `log_file` path to the file that shall be used for logging.
 
 # .env
 
