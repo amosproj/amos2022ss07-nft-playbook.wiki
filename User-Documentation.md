@@ -5,12 +5,14 @@ So you can easily:
 1. Upload a file to IPFS via Pinata
 1. Deploy a new smart contract
 1. Mint new NFTs on a smartcontract
+
 Every function can be used independently. So if you just want to upload a file to IPFS, you can do that. But if you want to upload and afterwards use it to mint a NFT, the NFT-playbook tries to make this as easy as possible for you.
-For the usage of the tool we recommend to create an Pinata account: https://www.pinata.cloud/ through this service you can upload your NFTs to IPFS automatically through our tool.
+
+**For the usage of the tool we recommend to create an Pinata account: https://www.pinata.cloud/ through this service you can upload your NFTs to IPFS automatically through our tool.**
 
 # Minting a single NFT 
 1. 1	(Optional, but recommended) Select IPFS/Pinata from the main men
-1. 1.1	Provide your Pinata API key & API Secret manually or alternatively over a [.env](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/User-Documentation#env) file (see Section “.env” below)
+2. 1.1	Provide your Pinata API key & API Secret manually or alternatively over a [.env](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/User-Documentation#env) file (see Section “.env” below)
 1. 1.2	Provide the path to the file you want to upload
 1. 1.3	Confirm the upload
 
