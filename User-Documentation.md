@@ -68,8 +68,8 @@ Structure:
 In this file you can save your Pinata credentials so that you don’t have to enter them manually after every program start. This is an optional step. If you do not provide this file, the CLI will ask for your Pinata Key & Secret at runtime. 
 The file has to look like this:
 
-PINATA_API_KEY="YOUR KEY HERE"
-PINATA_API_SEC="YOUR SEC HERE"
+`PINATA_API_KEY="YOUR KEY HERE"`
+`PINATA_API_SEC="YOUR SEC HERE"`
 
 
 # logfile
