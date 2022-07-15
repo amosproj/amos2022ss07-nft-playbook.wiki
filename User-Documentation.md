@@ -11,19 +11,17 @@ Every function can be used independently. So if you just want to upload a file t
 **For the usage of the tool we recommend to create an Pinata account: https://www.pinata.cloud/ through this service you can upload your NFTs to IPFS automatically through our tool.**
 
 # Minting a single NFT 
-1. 1	(Optional, but recommended) Select IPFS/Pinata from the main men
-2. 1.1	Provide your Pinata API key & API Secret manually or alternatively over a [.env](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/User-Documentation#env) file (see Section “.env” below)
-1. 1.2	Provide the path to the file you want to upload
-1. 1.3	Confirm the upload
+## 	(Optional, but recommended) Select IPFS/Pinata from the main men
+1. Provide your Pinata API key & API Secret manually or alternatively over a [.env](https://github.com/amosproj/amos2022ss07-nft-playbook/wiki/User-Documentation#env) file (see Section “.env” below)
+1. Provide the path to the file you want to upload
+1. Confirm the upload
 
-1. 2	Select Blockchain Settings
+## Select Blockchain Settings
 1. 2.1	Select all the blockchains on which you want to mint the NFT at the same time and with the same values
 1. 2.2	Enter your Private Key to authenticate (For privacy reasons, the input is not displayed)
 1. 2.3	For Ethereum: Provide the address of an existing smart contract on which to mint or choose to deploy a new contract
 
-
-
-1. 3	Select NFT Minting
+## Select NFT Minting
 1. 3.1	Provide a name for the NFT
 1. 3.2	Provide a link that the NFT should point to (If you uploaded your file with Pinata, this is already pre-filled)
 1. 3.3	Double-check the summary and confirm to mint
