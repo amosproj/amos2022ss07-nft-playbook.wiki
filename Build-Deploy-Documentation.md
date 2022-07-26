@@ -30,7 +30,7 @@ In order to develop on your local machine, make sure to follow these steps.
 - The compiled project is now in the dist folder and can be executed by running the main.js file with `node main.js`
 
 ## Commit requirements of the project
-In order to contribute to the project, make sure to run these commands before a commit (our CI-Pipeline will fail, if errors occur)
+In order to contribute to the project, make sure to run these commands before a commit (our CI-Pipeline will fail, if errors occur).
 - Run Linter: `yarn lint`
 - Run Tests: `yarn test`
 - Run Build: `yarn build`
