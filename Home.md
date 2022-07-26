@@ -1,5 +1,5 @@
 # Welcome to the NFT-Playbook Wiki
-The NFT-playbook is a command line tool written in TypeScript. The goal of the tool is to make the process of minting new NFTs as easy as possible. Currently Ethereum and Solana are supported. There are multiple independet steps required in order to mint a NFT. You need a smart contract on which to mint the NFT. You need a file that the NFT should point to. This file needs to be stored somewhere first.
+The NFT-playbook is a command line tool written in TypeScript. The goal of the tool is to make the process of minting new NFTs as easy as possible. Currently Ethereum and Solana are supported. There are multiple independet steps required in order to mint a NFT. First of all you need a smart contract on which to mint the NFT. You also need a file that the NFT should point to. 
 
 NFT-playbook combines all these functionalities into one simple tool.
 
