@@ -1,7 +1,7 @@
 This page contains all necessary information on how to setup, lint, test, build and deploy the NFT-Playbook. It also shows, how to contribute to this project by explaining the commit-process.
 
 ## General project setup 
-All steps listed below just have to be done once in order to setup the mono repository of this project
+All steps listed below were done once in order to setup this project's the mono repository.
 - Run `yarn create nx-workspace nft_playbook --packetmanager=yarn`
 - Run yarn add -D @nrwl/node`
 - Run `yarn nx g @nrwl/node:application cli`
